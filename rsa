@@ -136,12 +136,11 @@ if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "keygen":
         public_key, private_key = generate_keys()
-
         save_keys(public_key, private_key)
 
-        print("鍵を生成して保存しました")
-        print("公開鍵: public.key")
-        print("秘密鍵: private.key")
+        print("鍵を生成して保存しました", file=sys.stderr)
+        print("公開鍵: public.key", file=sys.stderr)
+        print("秘密鍵: private.key", file=sys.stderr)
     elif mode == "encrypt":
         public_key = load_public_key()
 
