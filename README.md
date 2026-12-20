@@ -1,75 +1,113 @@
-**RSA暗号コマンド**
 
-**概要**
+# RSA暗号コマンド
+
+## 概要
 
 RSA暗号の鍵生成、暗号化、復号を行う学習用のLinuxコマンドです。
 
-標準入力から英文または暗号文を受け取り、処理結果を標準出力へ出力します。
+標準入力から英文または暗号文を受け取り、
+処理結果を標準出力へ出力します。
 
-※学習用の簡易的なRSA暗号であり、実際の機密情報の保護には使用できません。
+鍵生成時の通知やエラーメッセージは、
+標準エラー出力へ出力します。
 
-**動作環境**
+※学習用の簡易的なRSA暗号であり、
+実際の機密情報の保護には使用できません。
 
-- Ubuntu Linux
+## 動作環境
+
+- Ubuntu 24.04
 - Python 3.12
 - 外部ライブラリ不要
 
-**インストール方法**
+## インストール方法
 
 ```console
 $ git clone https://github.com/arazinn/rsa_cryptography.git
 $ cd rsa_cryptography
-$ chmod +x rsa.py
+$ chmod +x rsa
 ```
 
-**使用方法**
+## 使用方法
 
-1. 鍵の生成
+### 1. 鍵の生成
 
 ```console
-$ ./rsa.py keygen
+$ ./rsa keygen
 ```
 
-公開鍵 `public.key` と秘密鍵 `private.key` が生成されます。
+公開鍵 `public.key` と秘密鍵 `private.key` が
+実行したディレクトリに生成されます。
 
-2. 暗号化
+### 2. 暗号化
 
 ```console
-$ echo "Hello World" | ./rsa.py encrypt > cipher.json
+$ echo "Hello World" | ./rsa encrypt > cipher.json
 ```
 
-入力した英文を暗号化し、JSON形式で `cipher.json` に保存します。
+標準入力から受け取った文字列を暗号化し、
+JSON形式で標準出力に出力します。
 
-3. 復号
+上記の例では、暗号文を `cipher.json` に保存します。
+
+### 3. 復号
 
 ```console
-$ ./rsa.py decrypt < cipher.json
+$ ./rsa decrypt < cipher.json
 Hello World
 ```
 
-暗号文を復号し、元の英文を表示します。
+標準入力から受け取った暗号文を復号し、
+元の文字列を標準出力に出力します。
 
-**注意事項**
+### 4. パイプを使用した暗号化と復号
+
+```console
+$ echo "Hello World" | ./rsa encrypt | ./rsa decrypt
+Hello World
+```
+
+## 注意事項
 
 - ASCII文字のみ対応しています。
-- 暗号化と復号には同じ鍵を使用してください。
+- 入力末尾の改行は暗号化対象に含まれません。
+- 暗号化と復号には対応する鍵の組を使用してください。
 - 鍵ファイルは実行したディレクトリに保存されます。
 - 秘密鍵を第三者に公開しないでください。
+- 実際の機密情報の暗号化には使用できません。
 
-**テスト**
+## テスト
 
-Python標準ライブラリの `unittest` を使用しています。
+Python標準ライブラリの `unittest` と
+`subprocess` を使用しています。
 
 ```console
 $ python3 -m unittest discover -v
 ```
 
-素数判定、鍵生成、文字列変換、暗号化と復号をテストします。
+以下の項目をテストします。
+
+- 鍵生成
+- 標準入力を使用した暗号化
+- 標準入力を使用した復号
+- 標準出力と標準エラー出力
+- モード未指定時の異常終了
+- 不正なモードへの対応
+- 非ASCII文字への対応
 
 GitHub Actionsでも自動テストを実行します。
 
-**ライセンス**
+### テスト環境
 
-MIT License
+- Ubuntu 24.04
+- Python 3.12
+
+## ライセンス
+
+本ソフトウェアはMIT Licenseのもとで公開されています。
 
 詳細は [LICENSE](LICENSE) を参照してください。
+
+## 著作権
+
+Copyright (c) 2026 Akito Yamada
